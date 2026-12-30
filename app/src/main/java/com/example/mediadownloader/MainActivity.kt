@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
     private val folderPicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         uri?.let {
             // Take permission to keep access to this folder even after app restarts
-            contentResolver.takePersistableUriPermission(it, Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            contentResolver.takePersistableUriPermission(\n                it,\n                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION\n            )
             viewModel.setCustomFolder(it)
             binding.textCurrentFolder.text = "Current: Custom Folder Selected"
             Toast.makeText(this, "Folder selected!", Toast.LENGTH_SHORT).show()
